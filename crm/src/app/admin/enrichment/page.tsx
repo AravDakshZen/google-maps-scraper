@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -216,6 +216,29 @@ export default function AdminEnrichmentPage() {
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={async () => {
+              setAuditing(true);
+              try {
+                const r = await fetch("/api/leads/qualify", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ limit: 200 }),
+                });
+                const d = await r.json();
+                setAuditMsg(
+                  `Qualified ${d.processed ?? 0} leads for GBP weaknesses (${d.qualifiedCount ?? 0} high-opportunity).`
+                );
+              } finally {
+                setAuditing(false);
+              }
+            }}
+            disabled={auditing}
+            className="apollo-btn-outline inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[12px]"
+          >
+            Detect GBP Weaknesses
+          </button>
           <button
             type="button"
             onClick={() => runLiveAudit(10)}

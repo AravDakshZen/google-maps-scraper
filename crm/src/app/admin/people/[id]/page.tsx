@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -1069,7 +1069,25 @@ export default function AdminPersonDetailPage() {
                   <span className="font-semibold text-[13px]">
                     Send &amp; Log Outreach to MongoDB
                   </span>
-                  <div className="flex gap-1.5">
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const r = await fetch("/api/ai/generate-copy", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({ leadId: id }),
+                        });
+                        if (r.ok) {
+                          const d = await r.json();
+                          setOutreachMsg(d.copy || "");
+                          notify(`Generated personalized hook (${d.provider})`);
+                        }
+                      }}
+                      className="apollo-btn-outline inline-flex items-center gap-1 rounded px-2 py-1 text-[10.5px]"
+                    >
+                      <Sparkles className="h-3 w-3 text-[#2C65C4]" /> Generate AI Hook
+                    </button>
                     {(["whatsapp", "call", "email"] as const).map((ch) => (
                       <button
                         key={ch}

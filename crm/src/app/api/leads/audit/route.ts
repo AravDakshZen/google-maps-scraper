@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { logActivity, toObjectId } from "@/lib/api-helpers";
 import { auditWebsiteLive, computeLeadScore } from "@/lib/audit";
+import { crawlWebsiteEmails } from "@/lib/enrichment";
 import { getDb } from "@/lib/mongodb";
 import { Lead } from "@/lib/types";
 
@@ -47,24 +48,16 @@ export async function POST(req: NextRequest) {
         category: lead.category,
       });
 
-      // Optionally extract any mailto: email from live homepage
+      // Multi-page /contact crawl + DNS MX verification (ported from buildmeleads)
       let discoveredEmails = lead.emails || [];
       if (audit.status === "live" && lead.website) {
-        try {
-          const url = lead.website.startsWith("http")
-            ? lead.website
-            : `https://${lead.website}`;
-          const resp = await fetch(url, { signal: AbortSignal.timeout(4000) });
-          const html = await resp.text();
-          const emailMatches =
-            html.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) || [];
-          const clean = emailMatches
-            .map((e) => e.toLowerCase())
-            .filter((e) => !e.endsWith(".png") && !e.endsWith(".jpg") && !e.includes("example.com"));
-          discoveredEmails = Array.from(new Set([...discoveredEmails, ...clean])).slice(0, 5);
-        } catch {
-          // ignore email fetch error
-        }
+        const crawled = await crawlWebsiteEmails(lead.website).catch(() => ({
+          emails: [],
+          mxVerified: false,
+        }));
+        discoveredEmails = Array.from(
+          new Set([...discoveredEmails, ...crawled.emails])
+        ).slice(0, 6);
       }
 
       const idStr = String(lead._id);
