@@ -1,0 +1,136 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import icons from "./icons.json";
+
+const media =
+  "https://assets.21st.dev/42nd/studio/8aa83d3d861eea60f1ed6e07b2cc77871e43c8c2d448abb93067811192b6ee95/media/";
+const labels = ["Demo Sites", "WhatsApp", "Power Dialer", "GST Quotes", "Sequences", "Client Vault"];
+
+function Play({ large = false }) {
+  return (
+    <svg width={large ? 63 : 26} height={large ? 70 : 28} viewBox="0 0 26 28" fill="none" aria-hidden="true">
+      <path
+        d="M4 5.3V18.7C4 21.03 6.54 22.47 8.54 21.27L19.71 14.57C21.65 13.41 21.65 10.59 19.71 9.43L8.54 2.73C6.54 1.53 4 2.97 4 5.3Z"
+        fill="white"
+      />
+    </svg>
+  );
+}
+
+function Demo({ onClose }) {
+  const video = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const toggle = () => {
+    if (video.current.paused) video.current.play().then(() => setPlaying(true)).catch(() => {});
+    else {
+      video.current.pause();
+      setPlaying(false);
+    }
+  };
+  useEffect(() => {
+    const key = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", key);
+    const old = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", key);
+      document.body.style.overflow = old;
+    };
+  }, [onClose]);
+  return (
+    <div className="overlay" onClick={onClose}>
+      <div
+        className="demo-card"
+        role="dialog"
+        aria-label="Pitch businesses with live demos"
+        aria-modal="true"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button className="close" aria-label="Close video" onClick={onClose}>
+          <svg width="14" height="14" viewBox="0 0 14 14">
+            <path d="M1 1L13 13M13 1L1 13" stroke="white" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        </button>
+        <div className="player" onClick={toggle}>
+          <video
+            ref={video}
+            src={media + "promo-collectibles.mp4"}
+            poster={media + "promo-collectibles.png"}
+            preload="auto"
+            playsInline
+            onEnded={() => setPlaying(false)}
+          />
+          <div className={"play-state " + (playing ? "playing" : "")} aria-hidden="true">
+            {playing ? (
+              <svg width="48" height="60" viewBox="0 0 48 60">
+                <rect x="8" y="10" width="10" height="40" rx="3" fill="white" />
+                <rect x="30" y="10" width="10" height="40" rx="3" fill="white" />
+              </svg>
+            ) : (
+              <Play large />
+            )}
+          </div>
+        </div>
+        <div className="video-meta">
+          <span>Outreach &amp; Demo Workflow</span>
+          <code>01:18s</code>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function App() {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef(null);
+  const close = () => {
+    setOpen(false);
+    trigger.current?.focus({ preventScroll: true });
+  };
+  return (
+    <main>
+      <section className="nft-section" aria-label="Outreach experience">
+        <div className="copy">
+          <p className="eyebrow">Seamless</p>
+          <div className="intro">
+            <h1>The best way to pitch local businesses.</h1>
+            <p>
+              Send instant personalized website previews, itemized GST proposals, and tailored WhatsApp pitches to every business without a website.
+            </p>
+          </div>
+          <ul className="formats">
+            {labels.map((label, i) => (
+              <li key={label}>
+                <span className="format-icon" dangerouslySetInnerHTML={{ __html: icons[i] }} />
+                <span>{label}</span>
+              </li>
+            ))}
+          </ul>
+          <button ref={trigger} className="watch" onClick={() => setOpen(true)}>
+            <span className="thumbnail">
+              <img src={media + "promo-collectibles.png"} alt="" />
+              <Play />
+            </span>
+            <span className="watch-label">
+              <span>Live Demo Pitch</span>
+              <span>Watch the demo</span>
+            </span>
+          </button>
+        </div>
+        <div className="panel">
+          <div className="phone-wrap">
+            <div className="phone">
+              <img className="frame" src={media + "phone.png"} alt="Phone" />
+              <div className="phone-content">
+                <video src={media + "nft.mp4"} poster={media + "nft.png"} muted autoPlay loop playsInline preload="auto" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      {open && <Demo onClose={close} />}
+    </main>
+  );
+}

@@ -1,0 +1,86 @@
+[
+  [
+    {
+      "width": 540,
+      "name": "Karthik Subramanian",
+      "handle": "@karthikweb",
+      "text": "Scraped all of Ambattur Industrial Estate in 3 minutes and pulled 1,400+ manufacturers with zero website. The instant demo link doubled our WhatsApp replies.",
+      "image": "https://assets.21st.dev/42nd/studio/dea780c4496448f7d08775b265ba19afd6925165b844bdd64ac2766dda19ef25/avatars/floguo.jpeg",
+      "href": "/leads"
+    },
+    {
+      "width": 475,
+      "name": "Priya Natarajan",
+      "handle": "@priyaagency",
+      "text": "Nizhal has the cleanest UI of any lead scraper and CRM we've ever used. Grid scraping + MongoDB deduplication saves hours every week.",
+      "image": "https://assets.21st.dev/42nd/studio/dea780c4496448f7d08775b265ba19afd6925165b844bdd64ac2766dda19ef25/avatars/mrdanielfeo.jpeg",
+      "href": "/scraper"
+    },
+    {
+      "width": 475,
+      "name": "Deepak Raj",
+      "handle": "@deepakstudio",
+      "text": "The Power Dialer with auto-filled WhatsApp demo links turned cold calls into warm 10-minute website demos across Chennai.",
+      "image": "https://assets.21st.dev/42nd/studio/dea780c4496448f7d08775b265ba19afd6925165b844bdd64ac2766dda19ef25/avatars/web3emm.jpeg",
+      "href": "/dialer"
+    },
+    {
+      "width": 390,
+      "name": "Anitha Krishnan",
+      "handle": "@anithadev",
+      "text": "Converting leads straight into MongoDB clients with domain renewal alerts is amazing!",
+      "image": "https://assets.21st.dev/42nd/studio/dea780c4496448f7d08775b265ba19afd6925165b844bdd64ac2766dda19ef25/avatars/Skytrackr.jpeg",
+      "href": "/clients"
+    },
+    {
+      "width": 540,
+      "name": "Vignesh Balaji",
+      "handle": "@vigneshb2b",
+      "text": "Website auditing, social-only detection, GST proposal PDFs, and MongoDB client vault in one place—Nizhal replaced four paid SaaS tools for us.",
+      "image": "https://assets.21st.dev/42nd/studio/dea780c4496448f7d08775b265ba19afd6925165b844bdd64ac2766dda19ef25/avatars/dappdesigner.png",
+      "href": "/proposals"
+    }
+  ],
+  [
+    {
+      "width": 400,
+      "name": "Surya Prakash",
+      "handle": "@suryagrowth",
+      "text": "Best self-hosted tool to find high-intent local businesses without websites.",
+      "image": "https://assets.21st.dev/42nd/studio/dea780c4496448f7d08775b265ba19afd6925165b844bdd64ac2766dda19ef25/avatars/____zine____.jpeg",
+      "href": "/dashboard"
+    },
+    {
+      "width": 470,
+      "name": "Meenakshi R",
+      "handle": "@meenakshi_ops",
+      "text": "Drawing a bounding box around an industrial estate and watching thousands of deduplicated leads sync to MongoDB feels effortless.",
+      "image": "https://assets.21st.dev/42nd/studio/dea780c4496448f7d08775b265ba19afd6925165b844bdd64ac2766dda19ef25/avatars/liquiddensity.jpeg",
+      "href": "/scraper"
+    },
+    {
+      "width": 390,
+      "name": "Harish Kumar",
+      "handle": "@harishsales",
+      "text": "Our callers love the daily throttle meters, DND guard, and Kanban deal board.",
+      "image": "https://assets.21st.dev/42nd/studio/dea780c4496448f7d08775b265ba19afd6925165b844bdd64ac2766dda19ef25/avatars/tanishqxyz.jpeg",
+      "href": "/pipeline"
+    },
+    {
+      "width": 475,
+      "name": "Nithya S",
+      "handle": "@nithyadigital",
+      "text": "Being able to send a live custom preview page for any Ambattur factory before the first call is a game changer.",
+      "image": "https://assets.21st.dev/42nd/studio/dea780c4496448f7d08775b265ba19afd6925165b844bdd64ac2766dda19ef25/avatars/i_bogun.jpeg",
+      "href": "/outreach"
+    },
+    {
+      "width": 540,
+      "name": "Rohan Menon",
+      "handle": "@rohanstudio",
+      "text": "Zero monthly SaaS fees, full MongoDB ownership, and instant JSON backups. Nizhal is built for real agency workflows.",
+      "image": "https://assets.21st.dev/42nd/studio/dea780c4496448f7d08775b265ba19afd6925165b844bdd64ac2766dda19ef25/avatars/g1sh.jpeg",
+      "href": "/settings"
+    }
+  ]
+]
