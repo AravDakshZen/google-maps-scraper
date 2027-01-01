@@ -92,7 +92,7 @@ export default function App() {
               Watch the markets <span>you care about.</span>
             </h1>
             <p className="description">
-              Keep up to date with industrial estates and local business hubs across Chennai, and get real-time alerts on domain, hosting, and follow-up renewals.
+              Keep up to date with industrial estates and local business hubs across India, and get real-time alerts on domain, hosting, and follow-up renewals.
             </p>
           </div>
           <ul>

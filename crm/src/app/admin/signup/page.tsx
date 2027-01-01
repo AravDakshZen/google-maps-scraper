@@ -45,17 +45,48 @@ export default function AdminSignupPage() {
   const router = useRouter();
   const [step, setStep] = useState<1 | 2 | 3>(1);
 
-  const [fullName, setFullName] = useState("Aravindhan");
-  const [password, setPassword] = useState("NizhalAdmin#2026");
-  const [repeatPassword, setRepeatPassword] = useState("NizhalAdmin#2026");
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [repeatPassword, setRepeatPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
   const [companyName, setCompanyName] = useState("Nizhal Web Studio");
   const [companyWebsite, setCompanyWebsite] = useState("nizhalstudio.in");
   const [noWebsite, setNoWebsite] = useState(false);
   const [savingCompany, setSavingCompany] = useState(false);
-
   const [heardSource, setHeardSource] = useState<string>("");
+
+  const handleRegister = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    if (password.length < 8) {
+      setError("Password must be at least 8 characters.");
+      return;
+    }
+    if (password !== repeatPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+    setBusy(true);
+    try {
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: fullName, email, password, companyName }),
+      });
+      const d = await res.json();
+      if (!res.ok) {
+        setError(d.error || "Could not create account.");
+        return;
+      }
+      setStep(2);
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const saveCompanyProfile = async () => {
     setSavingCompany(true);
@@ -65,6 +96,7 @@ export default function AdminSignupPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           companyName: companyName.trim() || "Nizhal Web Studio",
+          companyEmail: email.trim() || "hello@nizhalstudio.in",
         }),
       });
     } finally {
@@ -75,7 +107,6 @@ export default function AdminSignupPage() {
 
   return (
     <div className="min-h-screen bg-white text-[#18181B] flex flex-col">
-      {/* Top Navigation & Step Preview Switcher */}
       <div className="px-6 py-4 flex flex-wrap items-center justify-between gap-3">
         <Link href="/admin" className="inline-flex items-center gap-2 text-[#18181B]">
           <NizhalStarburst size={18} />
@@ -83,71 +114,68 @@ export default function AdminSignupPage() {
         </Link>
 
         <div className="flex items-center gap-2 text-[11.5px]">
-          <button
-            type="button"
-            onClick={() => setStep(1)}
-            className={`rounded-md px-2.5 py-1 ${step === 1 ? "bg-[#EBF212] font-medium" : "bg-[#F4F4F1] text-[#52524E]"}`}
-          >
-            1. Set Password
-          </button>
-          <button
-            type="button"
-            onClick={() => setStep(2)}
-            className={`rounded-md px-2.5 py-1 ${step === 2 ? "bg-[#EBF212] font-medium" : "bg-[#F4F4F1] text-[#52524E]"}`}
-          >
-            2. Company Info
-          </button>
-          <button
-            type="button"
-            onClick={() => setStep(3)}
-            className={`rounded-md px-2.5 py-1 ${step === 3 ? "bg-[#EBF212] font-medium" : "bg-[#F4F4F1] text-[#52524E]"}`}
-          >
-            3. Verify Email
-          </button>
-          <div className="ml-2 inline-flex items-center gap-1 rounded-md border border-[#E6E6E3] px-2.5 py-1 text-[#52524E]">
-            <Globe className="h-3.5 w-3.5" /> EN <ChevronDown className="h-3 w-3" />
-          </div>
+          <Link href="/admin/login" className="text-[#2C65C4] hover:underline mr-2">
+            Already have an account? Log In
+          </Link>
+          <span className="inline-flex items-center gap-1 rounded-md border border-[#E6E6E3] px-2.5 py-1 text-[#52524E]">
+            <Globe className="h-3.5 w-3.5" /> IN / EN <ChevronDown className="h-3 w-3" />
+          </span>
         </div>
       </div>
 
-      {/* STEP 1: Set Name & Password */}
+      {/* STEP 1: Create MongoDB Account */}
       {step === 1 && (
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 items-center px-6 pb-8 gap-8 max-w-[1160px] w-full mx-auto">
           <div className="lg:col-span-5 flex flex-col items-center">
             <div className="w-full max-w-[330px]">
-              <h1 className="text-center text-[17px] font-semibold">Set Name &amp; Password</h1>
+              <h1 className="text-center text-[17px] font-semibold">Create your Nizhal account</h1>
               <p className="mt-1.5 text-center text-[11.5px] leading-relaxed text-[#52524E]">
-                Password must be at least 10 characters long and include at least one number.
+                Stored securely in your MongoDB <code className="text-[11px]">users</code> collection with scrypt hashing.
               </p>
 
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setStep(2);
-                }}
-                className="mt-6 space-y-3.5"
-              >
+              <form onSubmit={handleRegister} className="mt-5 space-y-3">
+                {error && (
+                  <div className="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-[11.5px] text-rose-700">
+                    {error}
+                  </div>
+                )}
+
                 <div>
                   <label htmlFor="signup-name" className="block text-[11.5px] font-medium">
                     Full Name
                   </label>
                   <input
                     id="signup-name"
-                    name="fullName"
+                    required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
+                    placeholder="Aravindhan"
+                    className="mt-1 w-full rounded-md border border-[#D4D4CF] px-3 py-2 text-[12.5px] outline-none focus:border-[#18181B]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="signup-email" className="block text-[11.5px] font-medium">
+                    Work Email
+                  </label>
+                  <input
+                    id="signup-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.in"
                     className="mt-1 w-full rounded-md border border-[#D4D4CF] px-3 py-2 text-[12.5px] outline-none focus:border-[#18181B]"
                   />
                 </div>
                 <div>
                   <label htmlFor="signup-pw" className="block text-[11.5px] font-medium">
-                    Password
+                    Password (min 8 characters)
                   </label>
                   <div className="relative mt-1">
                     <input
                       id="signup-pw"
-                      name="password"
                       type={showPw ? "text" : "password"}
+                      required
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       className="w-full rounded-md border border-[#D4D4CF] px-3 py-2 pr-9 text-[12.5px] outline-none focus:border-[#18181B]"
@@ -165,38 +193,24 @@ export default function AdminSignupPage() {
                   <label htmlFor="signup-pw2" className="block text-[11.5px] font-medium">
                     Repeat Password
                   </label>
-                  <div className="relative mt-1">
-                    <input
-                      id="signup-pw2"
-                      name="repeatPassword"
-                      type={showPw ? "text" : "password"}
-                      value={repeatPassword}
-                      onChange={(e) => setRepeatPassword(e.target.value)}
-                      className="w-full rounded-md border border-[#4285F4] px-3 py-2 pr-9 text-[12.5px] outline-none"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPw((v) => !v)}
-                      className="absolute right-2.5 top-2.5 text-[#787873]"
-                    >
-                      {showPw ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-                    </button>
-                  </div>
+                  <input
+                    id="signup-pw2"
+                    type={showPw ? "text" : "password"}
+                    required
+                    value={repeatPassword}
+                    onChange={(e) => setRepeatPassword(e.target.value)}
+                    className="mt-1 w-full rounded-md border border-[#D4D4CF] px-3 py-2 text-[12.5px] outline-none focus:border-[#18181B]"
+                  />
                 </div>
 
                 <button
                   type="submit"
+                  disabled={busy}
                   className="apollo-btn-lime w-full rounded-md py-2 text-[12.5px]"
                 >
-                  Confirm Password
+                  {busy ? "Creating account..." : "Create Account"}
                 </button>
               </form>
-
-              <p className="mt-14 text-center text-[11px] leading-relaxed text-[#787873]">
-                2026 Nizhal Web Studio.
-                <br />
-                Privacy and Terms.
-              </p>
             </div>
           </div>
 
@@ -213,18 +227,10 @@ export default function AdminSignupPage() {
             <div className="md:col-span-6 max-w-[340px]">
               <h1 className="text-[20px] font-semibold tracking-tight">Welcome to Nizhal</h1>
               <p className="mt-1 text-[12px] text-[#52524E]">
-                You&apos;re setting up workspace as {fullName || "Admin"}
+                Signed in as {email || fullName}
               </p>
 
               <div className="mt-6 space-y-3.5">
-                <div>
-                  <label className="block text-[11.5px] text-[#52524E]">Full name</label>
-                  <input
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    className="mt-1 w-full rounded-md border border-[#DCDCD7] bg-white px-3 py-2 text-[12.5px] outline-none focus:border-[#18181B]"
-                  />
-                </div>
                 <div>
                   <label className="block text-[11.5px] text-[#52524E]">
                     Company name <span className="text-rose-500">*</span>
@@ -232,7 +238,6 @@ export default function AdminSignupPage() {
                   <input
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
-                    placeholder="e.g., Nizhal Web Studio"
                     className="mt-1 w-full rounded-md border border-[#DCDCD7] bg-white px-3 py-2 text-[12.5px] outline-none focus:border-[#18181B]"
                   />
                 </div>
@@ -242,12 +247,8 @@ export default function AdminSignupPage() {
                     disabled={noWebsite}
                     value={companyWebsite}
                     onChange={(e) => setCompanyWebsite(e.target.value)}
-                    placeholder="e.g., nizhalstudio.in"
                     className="mt-1 w-full rounded-md border border-[#DCDCD7] bg-white px-3 py-2 text-[12.5px] outline-none focus:border-[#18181B] disabled:bg-[#EFEFED]"
                   />
-                  <p className="mt-1 text-[11px] text-[#787873]">
-                    Saves directly to your MongoDB CRM settings.
-                  </p>
                 </div>
 
                 <label className="inline-flex items-center gap-2 text-[12px] text-[#52524E]">
@@ -280,21 +281,17 @@ export default function AdminSignupPage() {
         </div>
       )}
 
-      {/* STEP 3: Email Verification & Source Survey */}
+      {/* STEP 3: Verification & City Strip */}
       {step === 3 && (
         <div className="flex-1 flex flex-col justify-between bg-white px-6 pt-6">
           <div className="mx-auto w-full max-w-[820px] text-center">
             <VerifyEnvelopeIllustration />
             <h1 className="mt-2 text-[24px] font-semibold tracking-tight text-[#18181B]">
-              You&apos;re in. Verify your email to get started.
+              You&apos;re in. Your workspace is ready.
             </h1>
             <p className="mt-1.5 text-[12.5px] text-[#52524E]">
-              Check your inbox or continue directly into your self-hosted Nizhal CRM setup.
+              Your account is authenticated with MongoDB. Start prospecting across India.
             </p>
-            <div className="mt-3 inline-flex items-center gap-1.5 text-[11px] text-[#787873]">
-              <span className="text-[#18181B]">★★★★★</span>
-              <span>MongoDB nizhal_crm Connected | DND Suppression Ready</span>
-            </div>
 
             <div className="mt-8">
               <div className="text-[13.5px] font-medium text-[#18181B]">
@@ -342,11 +339,12 @@ export default function AdminSignupPage() {
 
           <div className="mt-10 border-t border-[#EFEFED] bg-[#F3F3F1] py-4 px-6">
             <div className="mx-auto flex max-w-[820px] flex-wrap items-center justify-between gap-4 text-[12.5px] font-semibold tracking-wide text-[#52524E] opacity-80">
-              <span>AMBATTUR ESTATE</span>
-              <span>SIDCO 600058</span>
-              <span>GUINDY</span>
-              <span>PERUNGUDI</span>
-              <span>SRI PERUMBUDUR</span>
+              <span>BENGALURU</span>
+              <span>MUMBAI</span>
+              <span>CHENNAI</span>
+              <span>HYDERABAD</span>
+              <span>PUNE</span>
+              <span>DELHI NCR</span>
             </div>
           </div>
         </div>

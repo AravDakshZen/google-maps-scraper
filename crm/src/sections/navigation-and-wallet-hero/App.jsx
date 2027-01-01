@@ -146,14 +146,14 @@ export default function App() {
               <span>lead</span> <span>engine.</span>
             </h1>
             <p>
-              Discover local businesses across Chennai with Nizhal.
+              Discover local businesses across India with Nizhal.
               <br />
               Scraping, auditing, and outreach has never been so simple.
             </p>
             <div className="hero-actions">
               <a
                 className="pill dark"
-                href="/dashboard"
+                href="/admin"
                 dangerouslySetInnerHTML={{ __html: primaryButtonHtml }}
               />
               <button

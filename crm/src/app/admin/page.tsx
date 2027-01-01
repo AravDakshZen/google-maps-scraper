@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -62,7 +62,7 @@ const GROUPS: TaskGroup[] = [
       {
         id: "t4",
         labelPrefix: "Save target companies",
-        labelRest: "to find decision makers inside Ambattur Industrial Estate",
+        labelRest: "to find decision makers inside Bengaluru & Mumbai",
         cta: "Save a company",
         href: "/admin/companies",
       },
@@ -76,7 +76,7 @@ const GROUPS: TaskGroup[] = [
       {
         id: "t6",
         labelPrefix: "Configure workspace & role",
-        labelRest: "to customize Ambattur lead scoring and outreach targets",
+        labelRest: "to customize India lead scoring and outreach targets",
         cta: "Run setup",
         href: "/admin/onboarding",
       },
@@ -245,7 +245,7 @@ export default function AdminHomePage() {
             }
             className="apollo-btn-outline shrink-0 inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-[12px]"
           >
-            <span>{viewMode === "checklist" ? "Getting started" : "Live Ambattur KPIs"}</span>
+            <span>{viewMode === "checklist" ? "Getting started" : "Live India KPIs"}</span>
             <ChevronDown className="h-3.5 w-3.5 text-[#787873]" />
           </button>
         </div>
@@ -373,7 +373,7 @@ export default function AdminHomePage() {
             More resources to help you master Nizhal
           </h2>
           <p className="mt-0.5 text-[12px] text-[#787873]">
-            Launch key workflows to search Ambattur leads, audit URLs, and manage sequences.
+            Launch key workflows to search India leads, audit URLs, and manage sequences.
           </p>
 
           <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
@@ -397,7 +397,7 @@ export default function AdminHomePage() {
               </div>
               <div className="mt-2.5 flex items-center justify-between">
                 <span className="text-[12.5px] font-semibold text-[#18181B]">
-                  Search Ambattur leads
+                  Search India leads
                 </span>
                 <ExternalLink className="h-3.5 w-3.5 text-[#787873]" />
               </div>

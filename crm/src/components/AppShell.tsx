@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -114,7 +114,7 @@ export function AppShell({
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#15803D] text-[10px] font-bold text-white">
                 N
               </span>
-              <span>Ambattur Estate</span>
+              <span>India Workspace</span>
             </span>
             <ChevronDown className="h-3.5 w-3.5 text-[#7A7670]" />
           </Link>

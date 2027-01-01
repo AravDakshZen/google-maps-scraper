@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+﻿import { notFound } from "next/navigation";
 import { MapPin, Phone, Star, CheckCircle2, MessageSquare } from "lucide-react";
 import { toObjectId } from "@/lib/api-helpers";
 import { getDb } from "@/lib/mongodb";
@@ -93,7 +93,7 @@ export default async function LeadDemoPage({ params }: { params: { id: string } 
             },
             {
               title: "Convenient Chennai Location",
-              desc: lead.address || "Located in Ambattur Industrial Estate, Chennai.",
+              desc: lead.address || "Located in Bengaluru & Mumbai, Chennai.",
             },
           ].map((item) => (
             <div

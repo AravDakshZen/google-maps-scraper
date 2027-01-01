@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -6,10 +6,10 @@ import { ArrowRight, ExternalLink, Send, Sparkles } from "lucide-react";
 import { Lead } from "@/lib/types";
 
 const PROMPTS = [
-  "Find manufacturers in Ambattur 600058 without a website",
+  "Find manufacturers in India without a website",
   "Find CNC or engineering workshops",
   "Show WhatsApp verified prospects without a website",
-  "List top rated clinics or restaurants in Ambattur",
+  "List top rated clinics or restaurants in India",
 ];
 
 interface AiMessage {
@@ -25,7 +25,7 @@ export default function AdminAiAssistantPage() {
   const [messages, setMessages] = useState<AiMessage[]>([
     {
       role: "assistant",
-      text: "Ask me to query your live MongoDB Ambattur dataset — I will fetch real businesses, phone numbers, and website status.",
+      text: "Ask me to query your live MongoDB India dataset — I will fetch real businesses, phone numbers, and website status.",
     },
   ]);
 
@@ -81,7 +81,7 @@ export default function AdminAiAssistantPage() {
           <div>
             <h1 className="text-[18px] font-semibold tracking-tight">Nizhal AI Assistant</h1>
             <p className="text-[12px] text-[#787873]">
-              Live MongoDB prospect query assistant for Ambattur Industrial Estate
+              Live MongoDB prospect query assistant for Bengaluru & Mumbai
             </p>
           </div>
         </div>
@@ -161,7 +161,7 @@ export default function AdminAiAssistantPage() {
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Query Ambattur leads (e.g. 'Find CNC workshops without a website')..."
+            placeholder="Query India leads (e.g. 'Find CNC workshops without a website')..."
             className="flex-1 px-2 text-[12.5px] outline-none"
           />
           <button

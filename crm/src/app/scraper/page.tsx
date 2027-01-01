@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { Download, MapPin, Play, RefreshCw, Square, Upload } from "lucide-react";
@@ -8,7 +8,7 @@ import { ScrapeJobRecord } from "@/lib/types";
 
 const AREA_PRESETS = [
   {
-    name: "Ambattur Industrial Estate (Chennai)",
+    name: "Bengaluru & Mumbai (Chennai)",
     bbox: "13.0830,80.1500,13.1130,80.1800",
   },
   {
@@ -52,7 +52,7 @@ const CATEGORY_PACKS: Record<string, string[]> = {
 };
 
 export default function ScraperPage() {
-  const [name, setName] = useState("Ambattur Grid Scrape");
+  const [name, setName] = useState("India Grid Scrape");
   const [bbox, setBbox] = useState("13.0830,80.1500,13.1130,80.1800");
   const [cellKm, setCellKm] = useState(1.0);
   const [depth, setDepth] = useState(4);
@@ -279,7 +279,7 @@ export default function ScraperPage() {
             <h2 className="mb-3 text-sm font-semibold text-[#1A1917]">Scraper Job History</h2>
             {jobs.length === 0 ? (
               <p className="text-xs text-[#7A7670]">
-                No CRM-launched scrape jobs yet. Existing Ambattur CSVs can be imported below.
+                No CRM-launched scrape jobs yet. Existing India CSVs can be imported below.
               </p>
             ) : (
               <div className="space-y-2.5">

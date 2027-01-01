@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, KeyRound } from "lucide-react";
+import { Eye, EyeOff, KeyRound, ShieldCheck } from "lucide-react";
 import {
   ExtensionPromoPanel,
   NizhalStarburst,
@@ -11,46 +11,61 @@ import {
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("hello@nizhalstudio.in");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
   const [keepSigned, setKeepSigned] = useState(true);
-  const [resetNote, setResetNote] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [hasUsers, setHasUsers] = useState(true);
 
-  const handleLogin = (e: React.FormEvent) => {
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d) setHasUsers(Boolean(d.hasRegisteredUsers));
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError("");
+    setBusy(true);
     try {
-      localStorage.setItem("nizhal_admin_user", email || "hello@nizhalstudio.in");
-    } catch {
-      // ignore
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Invalid email or password");
+        return;
+      }
+      router.push("/admin");
+    } finally {
+      setBusy(false);
     }
-    router.push("/admin");
   };
 
   return (
     <div className="min-h-screen bg-white text-[#18181B] flex flex-col">
-      {/* Top Bar Brand */}
       <div className="px-6 py-4 flex items-center justify-between">
         <Link href="/admin" className="inline-flex items-center gap-2 text-[#18181B]">
           <NizhalStarburst size={18} />
           <span className="text-[15px] font-semibold tracking-tight">Nizhal</span>
         </Link>
-        <Link href="/admin" className="text-xs text-[#787873] hover:text-[#18181B]">
-          Back to Workspace &rarr;
+        <Link href="/" className="text-xs text-[#787873] hover:text-[#18181B]">
+          Public Homepage &rarr;
         </Link>
       </div>
 
-      {/* Main Split Container */}
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 items-center px-6 pb-8 gap-8 max-w-[1160px] w-full mx-auto">
-        {/* Left Auth Column */}
         <div className="lg:col-span-5 flex flex-col items-center">
           <div className="w-full max-w-[330px]">
-            {/* Segmented Log In / Sign Up Switcher (unambiguous active indicator) */}
             <div className="grid grid-cols-2 rounded-lg bg-[#F4F4F1] p-1 text-xs font-medium">
-              <button
-                type="button"
-                className="rounded-md bg-[#262522] py-2 text-white shadow-sm"
-              >
+              <button type="button" className="rounded-md bg-[#262522] py-2 text-white shadow-sm">
                 Log In
               </button>
               <Link
@@ -61,47 +76,43 @@ export default function AdminLoginPage() {
               </Link>
             </div>
 
-            {/* SSO Options */}
+            {!hasUsers && (
+              <div className="mt-4 rounded-lg border border-[#DCE4F5] bg-[#EEF3FD] p-3 text-[11.5px] text-[#1E3A6E]">
+                No admin account registered in MongoDB yet.{" "}
+                <Link href="/admin/signup" className="font-semibold underline">
+                  Sign Up
+                </Link>{" "}
+                to create your first workspace user.
+              </div>
+            )}
+
             <div className="mt-5 space-y-2">
-              <button
-                type="button"
-                onClick={() => router.push("/admin")}
-                className="apollo-btn-outline flex w-full items-center justify-center gap-2 rounded-md py-2 text-[12.5px]"
-              >
-                <span className="font-bold text-[#4285F4]">G</span>
-                <span>Log In with Google</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => router.push("/admin")}
-                className="apollo-btn-outline flex w-full items-center justify-center gap-2 rounded-md py-2 text-[12.5px]"
-              >
-                <span className="grid grid-cols-2 gap-0.5 w-3 h-3">
-                  <span className="bg-[#F25022]" />
-                  <span className="bg-[#7FBA00]" />
-                  <span className="bg-[#00A4EF]" />
-                  <span className="bg-[#FFB900]" />
-                </span>
-                <span>Log In with Microsoft</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => router.push("/admin")}
+              <div className="flex items-center justify-center gap-2 rounded-md border border-[#E6E6E3] bg-[#FBFBF9] py-2 text-[12px] text-[#52524E]">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#178A52]" />
+                <span>MongoDB Authenticated Workspace</span>
+              </div>
+              <Link
+                href="/admin/signup"
                 className="apollo-btn-outline flex w-full items-center justify-center gap-2 rounded-md py-2 text-[12.5px]"
               >
                 <KeyRound className="h-3.5 w-3.5 text-[#52524E]" />
-                <span>Log In with Nizhal SSO</span>
-              </button>
+                <span>Create a New Admin Account</span>
+              </Link>
             </div>
 
             <div className="my-4 flex items-center gap-3 text-[11px] text-[#787873]">
               <div className="h-px flex-1 bg-[#E6E6E3]" />
-              <span>Or</span>
+              <span>Sign in with Email</span>
               <div className="h-px flex-1 bg-[#E6E6E3]" />
             </div>
 
-            {/* Email / Password Form */}
             <form onSubmit={handleLogin} className="space-y-3">
+              {error && (
+                <div className="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-[11.5px] text-rose-700">
+                  {error}
+                </div>
+              )}
+
               <div>
                 <label htmlFor="login-email" className="block text-[11.5px] font-medium text-[#18181B]">
                   Email
@@ -111,9 +122,10 @@ export default function AdminLoginPage() {
                   name="email"
                   autoComplete="email"
                   type="email"
+                  required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Work Email"
+                  placeholder="you@company.in"
                   className="mt-1 w-full rounded-md border border-[#D4D4CF] px-3 py-2 text-[12.5px] outline-none focus:border-[#18181B]"
                 />
               </div>
@@ -128,6 +140,7 @@ export default function AdminLoginPage() {
                     name="password"
                     autoComplete="current-password"
                     type={showPw ? "text" : "password"}
+                    required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
@@ -146,9 +159,10 @@ export default function AdminLoginPage() {
 
               <button
                 type="submit"
+                disabled={busy}
                 className="apollo-btn-lime w-full rounded-md py-2 text-[12.5px]"
               >
-                Log In
+                {busy ? "Signing in..." : "Log In"}
               </button>
 
               <div className="flex items-center justify-between pt-1 text-[11.5px]">
@@ -161,30 +175,20 @@ export default function AdminLoginPage() {
                   />
                   Keep me signed in
                 </label>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setResetNote("Self-hosted workspace: enter your email and click Log In.")
-                  }
-                  className="text-[#2C65C4] hover:underline"
-                >
-                  Forgot password?
-                </button>
+                <Link href="/admin/signup" className="text-[#2C65C4] hover:underline">
+                  Create account
+                </Link>
               </div>
-              {resetNote && (
-                <p className="rounded bg-[#EEF3FD] p-2 text-[11px] text-[#2C65C4]">{resetNote}</p>
-              )}
             </form>
 
             <p className="mt-10 text-center text-[11px] leading-relaxed text-[#787873]">
-              2026 Nizhal Web Studio.
+              2027 Nizhal Web Studio · India
               <br />
-              Self-Hosted Ambattur CRM Workspace.
+              Self-Hosted MongoDB Lead Engine
             </p>
           </div>
         </div>
 
-        {/* Right Extension Promo Card */}
         <div className="lg:col-span-7 h-[520px] hidden lg:block">
           <ExtensionPromoPanel />
         </div>

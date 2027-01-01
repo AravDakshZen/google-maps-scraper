@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import { serializeDocs, toObjectId } from "@/lib/api-helpers";
 import { getDb } from "@/lib/mongodb";
 import { EnrichmentJob } from "@/lib/types";
@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
     const now = new Date().toISOString();
 
     const job: EnrichmentJob = {
-      name: String(body.name || "Weekly Ambattur audit & email refresh").trim(),
+      name: String(body.name || "Weekly India audit & email refresh").trim(),
       objectType: body.objectType === "Companies" ? "Companies" : "Contacts",
       enrichmentType: body.enrichmentType === "job_changes" ? "job_changes" : "missing_emails",
       waterfall: Boolean(body.waterfall),

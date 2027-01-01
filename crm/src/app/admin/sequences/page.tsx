@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -35,7 +35,7 @@ export default function AdminSequencesPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: name.trim(),
-          description: "Automated Ambattur multi-channel sequence",
+          description: "Automated India multi-channel sequence",
           steps: [{ dayOffset: 0, channel: "whatsapp", title: stepTitle }],
         }),
       });
@@ -81,7 +81,7 @@ export default function AdminSequencesPage() {
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="New sequence name (e.g., Ambattur 600058 Sprint)"
+          placeholder="New sequence name (e.g., India Sprint)"
           className="flex-1 min-w-[200px] rounded-md border border-[#D4D4CF] px-3 py-1.5 outline-none"
         />
         <input

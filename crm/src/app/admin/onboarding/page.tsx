@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
@@ -392,7 +392,7 @@ function OnboardingContent() {
           <div className="mx-auto w-full max-w-[920px]">
             <h1 className="text-[20px] font-semibold tracking-tight">You&apos;re ready to go!</h1>
             <p className="mt-1 text-[12px] text-[#52524E]">
-              Start prospecting Ambattur leads in Nizhal or launch the Google Maps grid scraper.
+              Start prospecting India leads in Nizhal or launch the Google Maps grid scraper.
             </p>
 
             <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -400,7 +400,7 @@ function OnboardingContent() {
                 <div>
                   <h2 className="text-[15px] font-semibold">Prospect in Nizhal</h2>
                   <p className="mt-1 text-[12px] text-[#52524E]">
-                    Filter 3,783 Ambattur leads, build lists, and manage outreach all in one place.
+                    Filter 3,783 India leads, build lists, and manage outreach all in one place.
                   </p>
                   <button
                     type="button"
@@ -414,7 +414,7 @@ function OnboardingContent() {
                 <div className="mt-6 rounded-t-lg border border-b-0 border-[#DCDCE5] bg-white p-3 shadow-sm">
                   <div className="flex items-center justify-between text-[10px] font-semibold text-[#18181B]">
                     <span>People &amp; Businesses</span>
-                    <span className="text-[#787873]">3,783 Ambattur leads</span>
+                    <span className="text-[#787873]">3,783 India leads</span>
                   </div>
                   <div className="mt-2 grid grid-cols-12 gap-2">
                     <div className="col-span-5 rounded bg-[#F7F7F6] p-2 space-y-1 text-[9px] text-[#52524E]">
@@ -424,7 +424,7 @@ function OnboardingContent() {
                     </div>
                     <div className="col-span-7 space-y-1.5 text-[9.5px] text-[#52524E]">
                       <div className="rounded border border-[#EFEFED] px-2 py-1">Sri Murugan CNC</div>
-                      <div className="rounded border border-[#EFEFED] px-2 py-1">Ambattur Precision Tools</div>
+                      <div className="rounded border border-[#EFEFED] px-2 py-1">Kaveri Precision Tools</div>
                       <div className="rounded border border-[#EFEFED] px-2 py-1">Siva Sakthi Engineering</div>
                     </div>
                   </div>
@@ -448,7 +448,7 @@ function OnboardingContent() {
 
                 <div className="mt-6 ml-auto w-[210px] rounded-t-xl border border-b-0 border-[#D9E0F2] bg-white p-3.5 shadow-sm">
                   <div className="text-center text-[10px] font-semibold text-[#18181B]">
-                    Ambattur Grid Sync
+                    India Grid Sync
                   </div>
                   <div className="mt-2 rounded bg-[#F7F7F6] p-2 text-center">
                     <div className="text-[11px] font-semibold">2,408 No-Website Leads</div>

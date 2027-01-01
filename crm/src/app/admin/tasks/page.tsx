@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import { CheckCircle2, Circle, Plus } from "lucide-react";
@@ -29,7 +29,7 @@ export default function AdminTasksPage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         title: title.trim(),
-        relatedName: "Ambattur Pipeline",
+        relatedName: "India Pipeline",
         type,
         priority: "medium",
         dueAt: new Date().toISOString(),

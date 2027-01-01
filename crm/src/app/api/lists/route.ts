@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import { serializeDocs, toObjectId } from "@/lib/api-helpers";
 import { getDb } from "@/lib/mongodb";
 import { LeadList } from "@/lib/types";
@@ -14,7 +14,7 @@ export async function GET() {
       const now = new Date().toISOString();
       await col.insertMany([
         {
-          name: "Ambattur No-Website Manufacturers",
+          name: "India No-Website Manufacturers",
           type: "people",
           leadIds: [],
           createdBy: "Nizhal Team",

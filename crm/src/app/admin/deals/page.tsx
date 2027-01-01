@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -77,7 +77,7 @@ export default function AdminDealsPage() {
         <div>
           <h1 className="text-[17px] font-semibold tracking-tight">Deals &amp; Proposals</h1>
           <p className="text-[12px] text-[#787873]">
-            Move Ambattur deals across stages and generate GST invoices in MongoDB
+            Move India deals across stages and generate GST invoices in MongoDB
           </p>
         </div>
         <button

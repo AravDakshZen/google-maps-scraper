@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import { serializeDocs, toObjectId } from "@/lib/api-helpers";
 import { getDb } from "@/lib/mongodb";
 
@@ -19,7 +19,7 @@ export async function GET() {
     const now = new Date().toISOString();
     await col.insertMany([
       {
-        name: "Ambattur Estate 600058 · No Website",
+        name: "India Tier-1 Hubs · No Website",
         kind: "saved",
         filters: { area: "estate_only", noWebsiteOnly: true },
         createdAt: now,

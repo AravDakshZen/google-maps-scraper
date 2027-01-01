@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 
 const wallets = [
-  ["🏭", "Ambattur", "1,410 No-Site", "#994aff"],
-  ["⚙", "SIDCO Mfg", "235 Leads", "#1c1c1a"],
+  ["🏭", "Bengaluru", "1,410 No-Site", "#994aff"],
+  ["⚙", "Pune Mfg", "235 Leads", "#1c1c1a"],
   ["🔧", "Workshops", "142 Leads", "#00bbca"],
   ["🍽", "Food & Hotels", "165 Leads", "#00b9ee"],
   ["🏥", "Clinics", "114 Leads", "#ff9e00"],
@@ -13,12 +13,12 @@ const wallets = [
 ];
 
 const tokens = [
-  ["🏭", "SNP Manufacturing", "Ambattur Ind. Est.", "Score 95", "No Website", "#050a09"],
-  ["🔧", "Subajeyam Turners", "Vanagaram Rd", "Score 90", "Mobile Ready", "#759fd5"],
-  ["🔩", "Karan Industrial", "Athipet 600058", "Score 85", "Tool Store", "#00ae89"],
+  ["🏭", "Kaveri Precision", "Peenya, Bengaluru", "Score 95", "No Website", "#050a09"],
+  ["🔧", "Bharat Turners", "Bhosari, Pune", "Score 90", "Mobile Ready", "#759fd5"],
+  ["🔩", "Deccan Industrial", "Balanagar, Hyderabad", "Score 85", "Tool Store", "#00ae89"],
   ["🌬", "Jain Air Products", "62 Reviews · 4.0★", "Score 80", "No Website", "#0087d9"],
-  ["🍽", "Hotel Ananda", "Ambattur Estate", "Score 100", "Hot Lead", "#ffd300"],
-  ["⚙", "Vikkasha Auto", "Munusamy St", "Score 75", "Manufacturer", "#0084ff"],
+  ["🍽", "Hotel Ananda", "Andheri, Mumbai", "Score 100", "Hot Lead", "#ffd300"],
+  ["⚙", "Apex Auto Components", "Coimbatore", "Score 75", "Manufacturer", "#0084ff"],
 ];
 
 function Phone({ children }) {
@@ -72,7 +72,7 @@ function Onboarding({ active, elapsed }) {
             <small>
               {importing
                 ? "Deduplicates automatically by Google Place ID & CID."
-                : "Import Ambattur businesses & score websites."}
+                : "Import Indian businesses & score websites."}
             </small>
           </div>
           <span>⋮</span>
@@ -126,7 +126,7 @@ function TokenList({ active, elapsed }) {
     <>
       <div className={"token-title " + (editing ? "faded" : "")}>
         <b>🏭</b>
-        <strong>Ambattur</strong>
+        <strong>India Hub</strong>
         <span>⛶</span>
       </div>
       <div className="token-tabs">

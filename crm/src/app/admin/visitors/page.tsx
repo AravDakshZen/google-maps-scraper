@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -53,7 +53,7 @@ export default function AdminVisitorsPage() {
             Website visitors &amp; Hosted Client Sites
           </h1>
           <p className="text-[12px] text-[#787873]">
-            Manage hosted client domains &amp; jump into Ambattur sample demos
+            Manage hosted client domains &amp; jump into India sample demos
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -126,7 +126,7 @@ export default function AdminVisitorsPage() {
             <input
               value={domainName}
               onChange={(e) => setDomainName(e.target.value)}
-              placeholder="Domain (e.g. ambatturcnc.in)"
+              placeholder="Domain (e.g. kavericnc.in)"
               className="w-full rounded border border-[#D4D4CF] px-3 py-1.5"
             />
             <input

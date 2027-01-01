@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { Plus, Trash2, Users } from "lucide-react";
@@ -15,7 +15,7 @@ export default function TeamPage() {
   const [members, setMembers] = useState<TeamMemberStats[]>([]);
   const [name, setName] = useState("");
   const [role, setRole] = useState<"admin" | "sales" | "caller" | "developer">("caller");
-  const [territory, setTerritory] = useState("Ambattur Industrial Estate");
+  const [territory, setTerritory] = useState("Bengaluru & Mumbai");
   const [categories, setCategories] = useState("Manufacturer, Engineering");
   const [dailyTarget, setDailyTarget] = useState(35);
 

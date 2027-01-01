@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -36,7 +36,7 @@ export default function AdminCompaniesPage() {
         <div>
           <h1 className="text-[17px] font-semibold tracking-tight">Companies</h1>
           <p className="text-[12px] text-[#787873]">
-            {total.toLocaleString()} scraped Ambattur businesses tracked in MongoDB
+            {total.toLocaleString()} scraped India businesses tracked in MongoDB
           </p>
         </div>
 

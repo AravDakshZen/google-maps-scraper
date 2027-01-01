@@ -158,7 +158,7 @@ export async function GET() {
         noWebsite: c.noWebsite,
       })),
       topAreas: areaAgg.map((a) => ({
-        area: a._id || "Ambattur",
+        area: a._id || "India",
         total: a.total,
         noWebsite: a.noWebsite,
       })),

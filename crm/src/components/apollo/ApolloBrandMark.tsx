@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Building2, ListPlus, Mail, Phone, Send, User } from "lucide-react";
 
 /**
@@ -134,7 +134,7 @@ export function ExtensionPromoPanel() {
                 Karthik Subramanian
               </div>
               <div className="text-[10.5px] text-[#52524E]">
-                Proprietor · Ambattur CNC Works
+                Proprietor · Kaveri CNC Works
               </div>
               <span className="mt-1.5 inline-flex items-center gap-1 rounded bg-[#E7F6ED] px-1.5 py-0.5 text-[9.5px] font-medium text-[#178A52]">
                 95 · Excellent match
@@ -165,7 +165,7 @@ export function ExtensionPromoPanel() {
             <div className="mt-2.5 space-y-1.5 text-[10px] text-[#52524E]">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5">
-                  <Mail className="h-2.5 w-2.5 text-[#178A52]" /> karthik@ambatturcnc.in
+                  <Mail className="h-2.5 w-2.5 text-[#178A52]" /> karthik@kavericnc.in
                 </span>
               </div>
               <div className="flex items-center justify-between apollo-tabular">
@@ -179,7 +179,7 @@ export function ExtensionPromoPanel() {
 
         <div className="mt-7 text-center">
           <div className="text-[19px] font-semibold tracking-tight text-[#18181B]">
-            3,783+ Ambattur Leads
+            3,783+ India Leads
           </div>
           <p className="mt-1 max-w-[270px] text-[11.5px] leading-relaxed text-[#4A4E68]">
             Prospect local manufacturers, verify WhatsApp numbers, and send sample websites faster with Nizhal.

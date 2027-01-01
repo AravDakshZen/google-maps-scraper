@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import {
@@ -35,7 +35,7 @@ export default function AnalyticsPage() {
   return (
     <AppShell
       title="Conversion & Market Analytics"
-      subtitle="Website opportunity breakdown across Ambattur categories, areas, and pipeline stages"
+      subtitle="Website opportunity breakdown across India categories, areas, and pipeline stages"
     >
       {!data ? (
         <div className="rounded-xl border border-[#E2E0DC] bg-[#F8F7F5] p-8 text-center text-sm text-[#6E6B66]">

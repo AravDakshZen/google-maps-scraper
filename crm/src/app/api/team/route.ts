@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import { serializeDocs, toObjectId } from "@/lib/api-helpers";
 import { getDb } from "@/lib/mongodb";
 import { TeamMember } from "@/lib/types";
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
     role: body.role || "sales",
     email: String(body.email || ""),
     phone: String(body.phone || ""),
-    territory: String(body.territory || "Ambattur Industrial Estate"),
+    territory: String(body.territory || "Bengaluru & Mumbai"),
     categories: Array.isArray(body.categories)
       ? body.categories
       : String(body.categories || "")

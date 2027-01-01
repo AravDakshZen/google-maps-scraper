@@ -76,7 +76,7 @@ export default function App() {
                   <div key={label} className={"transaction-row " + (step > i ? "done" : "")}>
                     <span className="node">{step > i ? "✓" : ""}</span>
                     <span>{label}</span>
-                    <span className="date">{step > i ? "Ambattur · Live" : ""}</span>
+                    <span className="date">{step > i ? "India · Live" : ""}</span>
                   </div>
                 ))}
               </div>

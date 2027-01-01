@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -270,7 +270,7 @@ function PeopleContent() {
     const nextWa = lower.includes("whatsapp") || lower.includes("mobile");
     const nextArea = lower.includes("600058") || lower.includes("estate") ? "estate_only" : "all";
     const cleanQ = raw
-      .replace(/without a website|without website|no website|whatsapp|600058|ambattur industrial estate|ambattur|in/gi, "")
+      .replace(/without a website|without website|no website|whatsapp|600058|Bengaluru & Mumbai|India|in/gi, "")
       .trim();
 
     setNoWebsiteOnly(nextNoSite);
@@ -432,7 +432,7 @@ function PeopleContent() {
               className="rounded-md border border-[#E2E2DF] bg-white px-2.5 py-1 text-[12px] font-medium outline-none"
             >
               <option value="">
-                {noWebsiteOnly ? "Ambattur no-website view" : "Default view"}
+                {noWebsiteOnly ? "India no-website view" : "Default view"}
               </option>
               {savedSearches.map((s) => (
                 <option key={s._id} value={s._id}>
@@ -679,9 +679,9 @@ function PeopleContent() {
                       }}
                       className="w-full rounded-md border border-[#D4D4CF] bg-white px-2.5 py-1.5 text-[11.5px] outline-none"
                     >
-                      <option value="all">All Ambattur BBox</option>
-                      <option value="estate_only">Estate 600058 Only</option>
-                      <option value="Ambattur">Ambattur Core</option>
+                      <option value="all">ALL INDIA CITIES</option>
+                      <option value="estate_only">Metro Hubs Only</option>
+                      <option value="India">Chennai & Pune</option>
                     </select>
                   </div>
                 )}
@@ -819,7 +819,7 @@ function PeopleContent() {
                   <input
                     value={aiPrompt}
                     onChange={(e) => setAiPrompt(e.target.value)}
-                    placeholder="Example: Manufacturers in Ambattur 600058 without a website"
+                    placeholder="Example: Manufacturers in India without a website"
                     className="flex-1 bg-transparent text-[12.5px] outline-none placeholder:text-[#787873]"
                   />
                   <button type="submit" className="apollo-btn-lime rounded px-3 py-1 text-xs">
@@ -894,12 +894,12 @@ function PeopleContent() {
                         <button
                           type="button"
                           onClick={() => {
-                            setArea("Ambattur");
+                            setArea("India");
                             setAiSearchMode(false);
                           }}
                           className="rounded-md border border-[#E6E6E3] px-2.5 py-1 hover:bg-[#F5F5F3]"
                         >
-                          Ambattur Chennai
+                          Bengaluru, India
                         </button>
                       </div>
                     </div>
@@ -1075,7 +1075,7 @@ function PeopleContent() {
                     {loading ? (
                       <tr>
                         <td colSpan={9} className="px-6 py-12 text-center text-xs text-[#787873]">
-                          Loading Ambattur leads from MongoDB...
+                          Loading India leads from MongoDB...
                         </td>
                       </tr>
                     ) : (
@@ -1116,7 +1116,7 @@ function PeopleContent() {
                                   {(lead.title || "N")[0]}
                                 </span>
                                 <span className="truncate max-w-[140px]">
-                                  {lead.area || "Ambattur"}
+                                  {lead.area || "India"}
                                 </span>
                               </span>
                             </td>
@@ -1346,7 +1346,7 @@ function PeopleContent() {
               autoFocus
               value={saveSearchName}
               onChange={(e) => setSaveSearchName(e.target.value)}
-              placeholder="e.g., Ambattur Fabrication No-Website"
+              placeholder="e.g., India Fabrication No-Website"
               className="w-full rounded-md border border-[#D4D4CF] px-3 py-2 outline-none"
             />
             <div className="flex justify-end gap-2">

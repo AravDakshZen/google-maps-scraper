@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 
@@ -35,7 +35,7 @@ export default function AdminAnalyticsPage() {
     <div className="min-h-[calc(100vh-48px)] bg-[#F7F7F6] p-5 text-[#18181B]">
       <h1 className="text-[17px] font-semibold tracking-tight">Analytics</h1>
       <p className="text-[12px] text-[#787873]">
-        Live Ambattur scrape breakdown, outreach funnel &amp; revenue reporting
+        Live India scrape breakdown, outreach funnel &amp; revenue reporting
       </p>
 
       <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3.5">
@@ -92,11 +92,11 @@ export default function AdminAnalyticsPage() {
         </div>
 
         <div className="apollo-card p-4">
-          <div className="text-[13px] font-semibold mb-3">Top Areas in Ambattur</div>
+          <div className="text-[13px] font-semibold mb-3">Top Areas in India</div>
           <div className="divide-y divide-[#EFEFED] text-xs">
             {(data.areas || []).map((a) => (
               <div key={a._id || "unknown"} className="flex justify-between py-2">
-                <span className="font-medium">{a._id || "Ambattur"}</span>
+                <span className="font-medium">{a._id || "India"}</span>
                 <span className="apollo-tabular text-[#52524E]">
                   {a.noWebsite.toLocaleString()} no-site / {a.total.toLocaleString()} total
                 </span>

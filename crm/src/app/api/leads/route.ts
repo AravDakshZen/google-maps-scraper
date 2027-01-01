@@ -48,7 +48,7 @@ function buildLeadFilter(sp: URLSearchParams): Record<string, unknown> {
 
   if (area && area !== "all") {
     if (area === "estate_only") {
-      filter.address = /ambattur industrial estate|sidco|600058/i;
+      filter.address = /Bengaluru & Mumbai|sidco|600058/i;
     } else {
       filter.area = new RegExp(area.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
     }
@@ -200,7 +200,7 @@ export async function POST(req: NextRequest) {
       title,
       category,
       address,
-      area: (body.area || "Ambattur Industrial Estate").trim(),
+      area: (body.area || "Bengaluru & Mumbai").trim(),
       phone: (body.phone || "").trim(),
       normalizedPhone: phoneInfo.normalized,
       isMobile: phoneInfo.isMobile,

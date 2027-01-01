@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -133,7 +133,7 @@ export default function DashboardPage() {
 
       {loading && !data ? (
         <div className="rounded-xl border border-[#E2E0DC] bg-[#F8F7F5] p-8 text-center text-sm text-[#6E6B66]">
-          Connecting to MongoDB and syncing Ambattur leads...
+          Connecting to MongoDB and syncing India leads...
         </div>
       ) : (
         <div className="space-y-8">
@@ -168,7 +168,7 @@ export default function DashboardPage() {
                       </span>
                     </div>
                     <p className="text-xs text-[#6E6B66]">
-                      Draw a bounding box to scrape businesses across Ambattur, Guindy, or any Chennai zone.
+                      Draw a bounding box to scrape businesses across India, Guindy, or any Chennai zone.
                     </p>
                   </div>
                 </div>
@@ -227,7 +227,7 @@ export default function DashboardPage() {
                         Bring your team
                       </div>
                       <p className="text-xs text-[#6E6B66]">
-                        Assign Ambattur categories &amp; daily calling targets across your sales and dev team.
+                        Assign India categories &amp; daily calling targets across your sales and dev team.
                       </p>
                     </div>
                   </div>
@@ -268,8 +268,8 @@ export default function DashboardPage() {
                     onChange={(e) => setScope(e.target.value as "all" | "estate")}
                     className="appearance-none rounded-lg border border-[#E2E0DC] bg-white py-1.5 pl-3 pr-7 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#363330]"
                   >
-                    <option value="all">ALL AMBATTUR BBOX</option>
-                    <option value="estate">ESTATE 600058 ONLY</option>
+                    <option value="all">ALL INDIA CITIES</option>
+                    <option value="estate">Metro Hubs Only</option>
                   </select>
                   <ChevronDown className="pointer-events-none absolute right-2 top-2 h-3.5 w-3.5 text-[#6E6B66]" />
                 </div>
@@ -408,13 +408,13 @@ export default function DashboardPage() {
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6E6B66]">
               <Package className="h-3.5 w-3.5" />
-              <span>OPERATIONS &amp; TOP AMBATTUR SEGMENTS</span>
+              <span>OPERATIONS &amp; TOP India SEGMENTS</span>
             </div>
 
             <div className="rounded-xl border border-[#E2E0DC] bg-[#F8F7F5] p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E0DC] pb-3.5">
                 <span className="text-[13px] font-medium text-[#1A1917]">
-                  High-opportunity Ambattur categories &amp; active follow-up queues
+                  High-opportunity India categories &amp; active follow-up queues
                 </span>
                 <div className="flex gap-2">
                   <Link

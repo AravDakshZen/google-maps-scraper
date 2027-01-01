@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -71,7 +71,7 @@ export default function AdminEnrichmentPage() {
   const [frequency, setFrequency] = useState<"Daily" | "Weekly" | "Monthly">("Weekly");
   const [recordLimit, setRecordLimit] = useState(100);
   const [cadenceSaved, setCadenceSaved] = useState(false);
-  const [jobName, setJobName] = useState("Ambattur weekly audit & email refresh");
+  const [jobName, setJobName] = useState("India weekly audit & email refresh");
   const [saving, setSaving] = useState(false);
 
   const load = async () => {
@@ -261,7 +261,7 @@ export default function AdminEnrichmentPage() {
                 <Info className="h-4 w-4 text-[#2C65C4]" />
                 <span>
                   Automate URL auditing and email discovery across all{" "}
-                  {stats.totalLeads.toLocaleString()} Ambattur businesses in MongoDB.
+                  {stats.totalLeads.toLocaleString()} India businesses in MongoDB.
                 </span>
               </div>
               <div className="flex items-center gap-3">

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -297,10 +297,10 @@ export default function AdminPersonDetailPage() {
       editable: "emails",
     },
     { label: "Website", value: lead.website || "No website listed", editable: "website" },
-    { label: "Location", value: lead.address || lead.area || "Ambattur, Chennai" },
+    { label: "Location", value: lead.address || lead.area || "India, Chennai" },
     { label: "Stage", value: lead.stage, editable: "stage" },
     { label: "Notes", value: lead.notes || "Click to add internal notes", editable: "notes" },
-    { label: "Source", value: lead.sourceFile || "Ambattur Scraper" },
+    { label: "Source", value: lead.sourceFile || "India Scraper" },
     { label: "Score", value: `${lead.score ?? 0} / 100` },
   ];
 
@@ -317,7 +317,7 @@ export default function AdminPersonDetailPage() {
     { label: "Website URL", value: lead.website || "None" },
     { label: "Google Maps Rating", value: `${lead.reviewRating || 0} ★ (${lead.reviewCount || 0} reviews)` },
     { label: "Open Hours", value: lead.openHours || "Not available" },
-    { label: "Area", value: lead.area || "Ambattur" },
+    { label: "Area", value: lead.area || "India" },
     { label: "Coordinates", value: lead.latitude ? `${lead.latitude}, ${lead.longitude}` : "Not pinned" },
   ];
 
@@ -350,7 +350,7 @@ export default function AdminPersonDetailPage() {
                 <Building2 className="h-3.5 w-3.5 text-[#787873]" />
                 <span>
                   {lead.category || "Manufacturer"} at{" "}
-                  <strong className="font-medium text-[#18181B]">{lead.area || "Ambattur"}</strong>
+                  <strong className="font-medium text-[#18181B]">{lead.area || "India"}</strong>
                 </span>
               </div>
             </div>
@@ -931,7 +931,7 @@ export default function AdminPersonDetailPage() {
                   <div className="mt-3 space-y-2 text-[12px]">
                     <div className="grid grid-cols-3 gap-2">
                       <span className="text-[#787873]">Address</span>
-                      <span className="col-span-2">{lead.address || "Ambattur, Chennai"}</span>
+                      <span className="col-span-2">{lead.address || "India, Chennai"}</span>
                     </div>
                     <div className="grid grid-cols-3 gap-2">
                       <span className="text-[#787873]">Google Maps Link</span>
@@ -1096,7 +1096,7 @@ export default function AdminPersonDetailPage() {
                             t.body
                               .replace(/\{\{business_name\}\}/g, lead.title)
                               .replace(/\{\{category\}\}/g, lead.category || "business")
-                              .replace(/\{\{area\}\}/g, lead.area || "Ambattur")
+                              .replace(/\{\{area\}\}/g, lead.area || "India")
                               .replace(/\{\{rating\}\}/g, String(lead.reviewRating || 4.5))
                               .replace(/\{\{review_count\}\}/g, String(lead.reviewCount || 10))
                               .replace(

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -43,7 +43,7 @@ export default function LeadsPage() {
   const [newTitle, setNewTitle] = useState("");
   const [newPhone, setNewPhone] = useState("");
   const [newCategory, setNewCategory] = useState("Manufacturer");
-  const [newAddress, setNewAddress] = useState("Ambattur Industrial Estate, Chennai");
+  const [newAddress, setNewAddress] = useState("Bengaluru & Mumbai, Chennai");
   const [statusMsg, setStatusMsg] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -284,7 +284,7 @@ export default function LeadsPage() {
             className="rounded-lg border border-[#DCDAD5] bg-white px-2.5 py-1.5 text-[#1F1E1C]"
           >
             <option value="all">All Areas</option>
-            <option value="estate_only">Ambattur Industrial Estate / 600058 Only</option>
+            <option value="estate_only">Bengaluru & Mumbai / 600058 Only</option>
             <option value="Athipet">Athipet</option>
             <option value="Mogappair">Mogappair</option>
             <option value="Padi">Padi</option>

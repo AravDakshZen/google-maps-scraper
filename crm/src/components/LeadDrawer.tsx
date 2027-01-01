@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -33,7 +33,7 @@ export function renderTemplateText(tpl: string, lead: Lead): string {
   return tpl
     .replace(/\{\{business_name\}\}/g, lead.title || "there")
     .replace(/\{\{category\}\}/g, lead.category || "business")
-    .replace(/\{\{area\}\}/g, lead.area || "Ambattur")
+    .replace(/\{\{area\}\}/g, lead.area || "India")
     .replace(/\{\{rating\}\}/g, String(lead.reviewRating || "4.5"))
     .replace(/\{\{review_count\}\}/g, String(lead.reviewCount || "several"))
     .replace(/\{\{demo_url\}\}/g, demoUrl);

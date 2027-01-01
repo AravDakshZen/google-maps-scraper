@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -145,7 +145,7 @@ function ListDetailContent() {
               </div>
               <div className="mt-3 text-[12.5px] font-semibold">Find people</div>
               <p className="mt-1 text-[11px] text-[#787873]">
-                Search Ambattur leads to add to this list
+                Search India leads to add to this list
               </p>
             </Link>
 

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -41,7 +41,7 @@ export default function AdminMeetingsPage() {
             </div>
             <div className="mt-3 text-[13px] font-semibold">No upcoming meetings</div>
             <p className="mt-1 text-xs text-[#787873]">
-              Book a demo call from any Ambattur contact profile or create a meeting task.
+              Book a demo call from any India contact profile or create a meeting task.
             </p>
           </div>
         ) : (

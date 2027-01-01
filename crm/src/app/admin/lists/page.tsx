@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
@@ -290,7 +290,7 @@ function ListsContent() {
                 autoFocus
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                placeholder="e.g., Ambattur precision machining prospects"
+                placeholder="e.g., India precision machining prospects"
                 className="mt-1.5 w-full rounded-md border border-[#2C65C4] px-3 py-2 text-[12.5px] outline-none"
               />
             </div>

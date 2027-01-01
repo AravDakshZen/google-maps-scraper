@@ -4,9 +4,9 @@ const posts = [
     slug: "why-family-accounts",
     href: "/leads?noWebsiteOnly=true",
     date: "1 Jan, 2027",
-    title: "Ambattur Opportunity Report – 2,400+ Local Businesses Without a Website",
+    title: "India SMB Opportunity Report – 2,400+ Local Businesses Without a Website",
     description:
-      "Traditional directories leave agency teams manually copying phone numbers from Google Maps. Across Ambattur Industrial Estate alone, over 2,400 active manufacturers, workshops, clinics, and stores have strong customer reviews yet zero dedicated website.",
+      "Traditional directories leave agency teams manually copying phone numbers from Google Maps. Across industrial hubs in Bengaluru, Pune, Mumbai, and Chennai, thousands of active manufacturers, workshops, clinics, and stores have strong customer reviews yet zero dedicated website.",
   },
   {
     slug: "family-accounts",

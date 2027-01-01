@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -40,7 +40,7 @@ export default function AdminCallsPage() {
         <div>
           <h1 className="text-[17px] font-semibold tracking-tight">Calls &amp; Dialer Queue</h1>
           <p className="text-[12px] text-[#787873]">
-            One-click Ambattur no-website call queue with outcome logging to MongoDB
+            One-click India no-website call queue with outcome logging to MongoDB
           </p>
         </div>
         {toast && (

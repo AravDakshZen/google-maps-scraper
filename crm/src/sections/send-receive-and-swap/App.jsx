@@ -73,7 +73,7 @@ function Send({ phase }) {
         <span>×</span>
       </div>
       <div className="recipient">
-        Area <strong>Ambattur, Chennai</strong>
+        Area <strong>Bengaluru, India</strong>
       </div>
       <div className="tabs">
         Categories <span>Grid Cells</span>
@@ -105,7 +105,7 @@ function Receive({ phase }) {
         <QR glow={phase > 1 && phase < 3} />
       </div>
       <p className="qr-help">
-        Share a live sample website link or WhatsApp pitch directly with Ambattur businesses that lack an online presence.
+        Share a live sample website link or WhatsApp pitch directly with Indian businesses that lack an online presence.
       </p>
       <div className="share">Copy Demo Link</div>
       <div className="homebar" />

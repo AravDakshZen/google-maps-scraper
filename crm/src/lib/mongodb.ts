@@ -1,4 +1,4 @@
-import { Db, MongoClient } from "mongodb";
+﻿import { Db, MongoClient } from "mongodb";
 import {
   CrmSettings,
   PitchTemplate,
@@ -101,7 +101,7 @@ async function ensureIndexesAndDefaults(db: Db): Promise<void> {
         name: "Cold Call Script (No Website)",
         channel: "call",
         categoryHint: "All",
-        body: "1. Greet: 'Hello, am I speaking with the owner/manager of {{business_name}} in {{area}}?'\n2. Hook: 'I saw your business on Google Maps with {{review_count}} reviews, and noticed there's no website link attached yet.'\n3. Value: 'We help Ambattur businesses launch a fast mobile website + inquiry form in 5 days so B2B buyers can view your catalog & request quotes.'\n4. Ask: 'Can I WhatsApp you a free 1-page sample demo I already prepared for {{business_name}}?'",
+        body: "1. Greet: 'Hello, am I speaking with the owner/manager of {{business_name}} in {{area}}?'\n2. Hook: 'I saw your business on Google Maps with {{review_count}} reviews, and noticed there's no website link attached yet.'\n3. Value: 'We help India businesses launch a fast mobile website + inquiry form in 5 days so B2B buyers can view your catalog & request quotes.'\n4. Ask: 'Can I WhatsApp you a free 1-page sample demo I already prepared for {{business_name}}?'",
         createdAt: now,
       },
       {
@@ -119,7 +119,7 @@ async function ensureIndexesAndDefaults(db: Db): Promise<void> {
   const seqCol = db.collection<Sequence>("sequences");
   if ((await seqCol.countDocuments()) === 0) {
     await seqCol.insertOne({
-      name: "Ambattur No-Website 7-Day Blitz",
+      name: "India No-Website 7-Day Blitz",
       description: "Multi-channel WhatsApp + Call + Demo Link sequence for businesses without a website.",
       active: true,
       steps: [
@@ -169,7 +169,7 @@ async function ensureIndexesAndDefaults(db: Db): Promise<void> {
         role: "admin",
         email: "arav@nizhalstudio.in",
         phone: "+91 98400 00001",
-        territory: "Ambattur Industrial Estate - All",
+        territory: "Bengaluru & Mumbai - All",
         categories: ["Manufacturer", "Engineering", "Industrial"],
         dailyTarget: 25,
         active: true,
@@ -180,7 +180,7 @@ async function ensureIndexesAndDefaults(db: Db): Promise<void> {
         role: "caller",
         email: "sales1@nizhalstudio.in",
         phone: "+91 98400 00002",
-        territory: "Ambattur - Retail & Clinics",
+        territory: "India - Retail & Clinics",
         categories: ["Restaurant", "Clinic", "Pharmacy", "Hardware store"],
         dailyTarget: 40,
         active: true,

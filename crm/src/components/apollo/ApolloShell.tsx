@@ -22,6 +22,7 @@ import {
   Home,
   Inbox,
   ListChecks,
+  LogOut,
   Mail,
   MessageSquare,
   Phone,
@@ -88,6 +89,13 @@ const NAV_GROUPS: NavGroup[] = [
   },
 ];
 
+interface AuthUser {
+  id: string;
+  email: string;
+  name: string;
+  role: string;
+}
+
 export function ApolloShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -108,6 +116,8 @@ export function ApolloShell({ children }: { children: React.ReactNode }) {
   const [helpOpen, setHelpOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [authChecked, setAuthChecked] = useState(false);
 
   const isStandalone = STANDALONE_PATHS.some((p) => pathname.startsWith(p));
 
@@ -132,6 +142,20 @@ export function ApolloShell({ children }: { children: React.ReactNode }) {
   }, [pathname]);
 
   useEffect(() => {
+    if (isStandalone) return;
+    fetch("/api/auth/me")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.authenticated && d.user) {
+          setAuthUser(d.user);
+        } else if (d?.hasRegisteredUsers) {
+          router.replace("/admin/login");
+        }
+      })
+      .finally(() => setAuthChecked(true));
+  }, [isStandalone, pathname, router]);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -150,9 +174,25 @@ export function ApolloShell({ children }: { children: React.ReactNode }) {
     setOpenGroups((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const handleLogout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    setAuthUser(null);
+    setUserMenuOpen(false);
+    router.push("/admin/login");
+  };
+
+  const initials = authUser?.name
+    ? authUser.name
+        .split(" ")
+        .map((s) => s[0])
+        .join("")
+        .toUpperCase()
+        .slice(0, 2)
+    : "NS";
+
   const quickNavLinks = [
     { label: "Home — Get started with Nizhal", href: "/admin" },
-    { label: "Find people (3,783 Ambattur leads)", href: "/admin/people" },
+    { label: "Find people (Pan-India Business Leads)", href: "/admin/people" },
     { label: "Companies & Website Audit", href: "/admin/companies" },
     { label: "My lists", href: "/admin/lists" },
     { label: "Data enrichment health center", href: "/admin/enrichment" },
@@ -162,7 +202,7 @@ export function ApolloShell({ children }: { children: React.ReactNode }) {
     { label: "Analytics", href: "/admin/analytics" },
     { label: "Email setup and health", href: "/admin/email-health" },
     { label: "Admin Settings", href: "/admin/settings" },
-    { label: "Onboarding Flow Preview", href: "/admin/onboarding" },
+    { label: "Onboarding Flow", href: "/admin/onboarding" },
     { label: "Login Screen", href: "/admin/login" },
     { label: "Signup Screen", href: "/admin/signup" },
   ].filter((x) => x.label.toLowerCase().includes(cmdQuery.toLowerCase()));
@@ -175,7 +215,6 @@ export function ApolloShell({ children }: { children: React.ReactNode }) {
           collapsed ? "w-[58px]" : "w-[214px]"
         }`}
       >
-        {/* Top Logo Row */}
         <div className="flex h-12 items-center justify-between px-3">
           <Link href="/admin" className="flex items-center gap-2 text-[#18181B]">
             <NizhalStarburst size={19} />
@@ -197,7 +236,6 @@ export function ApolloShell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
 
-        {/* Scrollable Navigation Groups */}
         <nav className="apollo-scroll flex-1 space-y-1 overflow-y-auto px-2 py-1 text-[13px]">
           <div className="flex items-center gap-1">
             <Link
@@ -285,7 +323,6 @@ export function ApolloShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        {/* Bottom Pinned Stack */}
         <div className="border-t border-[#EFEFED] bg-white p-2.5 space-y-2">
           {!collapsed && (
             <>
@@ -357,11 +394,18 @@ export function ApolloShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top Global Header Bar */}
         <header className="sticky top-0 z-20 flex h-12 shrink-0 items-center justify-between border-b border-[#E6E6E3] bg-white px-4">
-          <div className="w-24 hidden lg:block" />
+          <div className="w-24 hidden lg:block">
+            {authChecked && !authUser && (
+              <Link
+                href="/admin/signup"
+                className="text-[11px] font-medium text-[#2C65C4] hover:underline"
+              >
+                Create Admin Account
+              </Link>
+            )}
+          </div>
 
-          {/* Centered Search Pill */}
           <button
             type="button"
             onClick={() => setCmdOpen(true)}
@@ -374,7 +418,6 @@ export function ApolloShell({ children }: { children: React.ReactNode }) {
             <span className="ml-2 shrink-0 text-[11px] font-medium text-[#787873]">⌘ K</span>
           </button>
 
-          {/* Right Action Cluster */}
           <div className="relative flex items-center gap-2">
             <Link
               href="/admin/settings?tab=usage"
@@ -411,9 +454,9 @@ export function ApolloShell({ children }: { children: React.ReactNode }) {
                 setNotifOpen(false);
               }}
               className="flex h-7 w-7 items-center justify-center rounded-full bg-[#DCE6C8] text-[11px] font-semibold text-[#2E3B1F] ring-1 ring-[#C6D4AD]"
-              title="Nizhal Studio Account & Screen Switcher"
+              title={authUser ? `${authUser.name} (${authUser.email})` : "Account"}
             >
-              NS
+              {initials}
             </button>
 
             {notifOpen && (
@@ -421,20 +464,14 @@ export function ApolloShell({ children }: { children: React.ReactNode }) {
                 <div className="flex items-center justify-between border-b border-[#EFEFED] pb-2">
                   <span className="text-xs font-semibold">Notifications</span>
                   <span className="rounded-full bg-[#EFEFEC] px-2 py-0.5 text-[10px] text-[#52524E]">
-                    Ambattur Sync
+                    India CRM Sync
                   </span>
                 </div>
                 <div className="mt-2 space-y-2 text-xs text-[#52524E]">
                   <div className="rounded-md bg-[#F7F7F6] p-2">
-                    <div className="font-medium text-[#18181B]">3,783 Ambattur leads active</div>
+                    <div className="font-medium text-[#18181B]">MongoDB Lead Index Live</div>
                     <div className="text-[11px] text-[#787873]">
-                      2,408 businesses without websites ready for outreach.
-                    </div>
-                  </div>
-                  <div className="rounded-md bg-[#F7F7F6] p-2">
-                    <div className="font-medium text-[#18181B]">Scraper Engine Connected</div>
-                    <div className="text-[11px] text-[#787873]">
-                      Go grid scraper available under Workflows &amp; Data enrichment.
+                      Scrape any Indian city under Workflows &amp; sync straight into People.
                     </div>
                   </div>
                 </div>
@@ -444,8 +481,12 @@ export function ApolloShell({ children }: { children: React.ReactNode }) {
             {userMenuOpen && (
               <div className="absolute right-0 top-10 z-50 w-60 rounded-xl border border-[#E6E6E3] bg-white p-1.5 shadow-lg text-xs">
                 <div className="border-b border-[#EFEFED] px-2.5 py-2">
-                  <div className="font-semibold text-[#18181B]">Nizhal Web Studio</div>
-                  <div className="text-[11px] text-[#787873]">admin@nizhalstudio.in</div>
+                  <div className="font-semibold text-[#18181B]">
+                    {authUser?.name || "Nizhal Web Studio"}
+                  </div>
+                  <div className="text-[11px] text-[#787873]">
+                    {authUser?.email || "Not signed in"}
+                  </div>
                 </div>
                 <div className="py-1 space-y-0.5">
                   <Link
@@ -460,23 +501,16 @@ export function ApolloShell({ children }: { children: React.ReactNode }) {
                     onClick={() => setUserMenuOpen(false)}
                     className="block rounded-md px-2.5 py-1.5 text-[#52524E] hover:bg-[#F5F5F3] hover:text-[#18181B]"
                   >
-                    Preview Signup &amp; Verify Flow
+                    Create Account / Sign Up
                   </Link>
                   <Link
                     href="/admin/login"
                     onClick={() => setUserMenuOpen(false)}
                     className="block rounded-md px-2.5 py-1.5 text-[#52524E] hover:bg-[#F5F5F3] hover:text-[#18181B]"
                   >
-                    Preview Login Screen
+                    Switch Account / Login
                   </Link>
                   <div className="my-1 border-t border-[#EFEFED]" />
-                  <Link
-                    href="/dashboard"
-                    onClick={() => setUserMenuOpen(false)}
-                    className="block rounded-md px-2.5 py-1.5 text-[#52524E] hover:bg-[#F5F5F3] hover:text-[#18181B]"
-                  >
-                    Legacy Dashboard (/dashboard)
-                  </Link>
                   <Link
                     href="/"
                     onClick={() => setUserMenuOpen(false)}
@@ -484,17 +518,24 @@ export function ApolloShell({ children }: { children: React.ReactNode }) {
                   >
                     Public Homepage (/)
                   </Link>
+                  {authUser && (
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="flex w-full items-center gap-1.5 rounded-md px-2.5 py-1.5 text-left text-rose-600 hover:bg-rose-50"
+                    >
+                      <LogOut className="h-3.5 w-3.5" /> Sign out
+                    </button>
+                  )}
                 </div>
               </div>
             )}
           </div>
         </header>
 
-        {/* Workspace Body */}
         <main className="flex-1">{children}</main>
       </div>
 
-      {/* Bottom-Right Help Pill */}
       <button
         type="button"
         onClick={() => setHelpOpen((v) => !v)}
@@ -513,7 +554,7 @@ export function ApolloShell({ children }: { children: React.ReactNode }) {
             </button>
           </div>
           <p className="mt-1.5 text-[#52524E] leading-relaxed">
-            Built with exact Apollo UI design tokens and wired to your live Ambattur Industrial Estate MongoDB CRM &amp; Go scraper.
+            Pan-India Google Maps lead scraper + MongoDB CRM with real authentication, URL auditing, and WhatsApp outreach.
           </p>
           <div className="mt-3 space-y-1.5">
             <Link
@@ -524,17 +565,16 @@ export function ApolloShell({ children }: { children: React.ReactNode }) {
               Show Find People Onboarding Tip
             </Link>
             <Link
-              href="/admin/onboarding"
+              href="/admin/workflows"
               onClick={() => setHelpOpen(false)}
               className="block rounded-md border border-[#E6E6E3] px-2.5 py-1.5 hover:bg-[#F5F5F3]"
             >
-              Open Setup Survey &amp; Role Picker
+              Open Google Maps Scraper
             </Link>
           </div>
         </div>
       )}
 
-      {/* Command Search Modal (Cmd+K) */}
       {cmdOpen && (
         <div
           className="fixed inset-0 z-50 flex items-start justify-center bg-black/25 pt-20 px-4"
@@ -592,7 +632,7 @@ export function ApolloShell({ children }: { children: React.ReactNode }) {
                   className="flex w-full items-center gap-2 rounded-md bg-[#FAF7F4] px-3 py-2 text-left text-xs font-medium text-[#18181B] hover:bg-[#F3EFE8]"
                 >
                   <Inbox className="h-3.5 w-3.5" />
-                  Search Ambattur leads for &ldquo;{cmdQuery.trim()}&rdquo;
+                  Search leads for &ldquo;{cmdQuery.trim()}&rdquo;
                 </button>
               )}
             </div>

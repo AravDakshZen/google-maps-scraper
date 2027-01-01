@@ -32,8 +32,24 @@ function countCsvRows(filePath: string): number {
   }
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
+    const downloadId = req.nextUrl.searchParams.get("downloadId");
+    const scraperApiUrl = process.env.SCRAPER_API_URL || "http://localhost:8080";
+    if (downloadId) {
+      const r = await fetch(`${scraperApiUrl}/api/v1/jobs/${downloadId}/download`);
+      if (!r.ok) {
+        return NextResponse.json({ error: "Download failed from Go scraper" }, { status: r.status });
+      }
+      const csv = await r.text();
+      return new NextResponse(csv, {
+        headers: {
+          "Content-Type": "text/csv; charset=utf-8",
+          "Content-Disposition": `attachment; filename="gmaps-job-${downloadId}.csv"`,
+        },
+      });
+    }
+
     const db = await getDb();
     const outputDir = path.resolve(
       process.cwd(),
@@ -72,7 +88,6 @@ export async function GET() {
     }
 
     // Check Go webrunner health & jobs
-    const scraperApiUrl = process.env.SCRAPER_API_URL || "http://localhost:8080";
     let webrunnerOnline = false;
     let webrunnerJobs: unknown[] = [];
     try {
@@ -106,11 +121,6 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const name = (body.name || `Grid Scrape ${new Date().toLocaleTimeString()}`).trim();
-    const bbox = (body.bbox || "13.0830,80.1500,13.1130,80.1800").trim();
-    const cellKm = Number(body.cellKm) || 1.0;
-    const depth = Number(body.depth) || 4;
-    const concurrency = Math.min(6, Math.max(1, Number(body.concurrency) || 4));
-    const zoom = Number(body.zoom) || 16;
     const keywords: string[] = Array.isArray(body.keywords)
       ? body.keywords.map((k: unknown) => String(k).trim()).filter(Boolean)
       : String(body.keywords || "")
@@ -121,6 +131,41 @@ export async function POST(req: NextRequest) {
     if (keywords.length === 0) {
       return NextResponse.json({ error: "At least one keyword is required" }, { status: 400 });
     }
+
+    if (body.mode === "webrunner") {
+      const scraperApiUrl = process.env.SCRAPER_API_URL || "http://localhost:8080";
+      const payload = {
+        name,
+        keywords,
+        lang: String(body.lang || "en"),
+        zoom: Number(body.zoom) || 15,
+        lat: String(body.lat || "12.9716"),
+        lon: String(body.lon || "77.5946"),
+        fast_mode: Boolean(body.fastMode),
+        radius: Number(body.radius) || 10000,
+        depth: Number(body.depth) || 4,
+        email: Boolean(body.email),
+        extra_reviews: Boolean(body.extraReviews),
+        max_time: 600000000000,
+        proxies: Array.isArray(body.proxies) ? body.proxies : [],
+      };
+      const resp = await fetch(`${scraperApiUrl}/api/v1/jobs`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const text = await resp.text();
+      if (!resp.ok) {
+        return NextResponse.json({ error: text || "Go webrunner rejected job" }, { status: resp.status });
+      }
+      return NextResponse.json({ ok: true, id: text }, { status: 201 });
+    }
+
+    const bbox = (body.bbox || "12.9100,77.5200,13.0500,77.6600").trim();
+    const cellKm = Number(body.cellKm) || 1.0;
+    const depth = Number(body.depth) || 4;
+    const concurrency = Math.min(6, Math.max(1, Number(body.concurrency) || 4));
+    const zoom = Number(body.zoom) || 16;
 
     const binPath = path.resolve(
       process.cwd(),
@@ -240,6 +285,13 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const goId = req.nextUrl.searchParams.get("goId");
+  if (goId) {
+    const scraperApiUrl = process.env.SCRAPER_API_URL || "http://localhost:8080";
+    await fetch(`${scraperApiUrl}/api/v1/jobs/${goId}`, { method: "DELETE" });
+    return NextResponse.json({ deleted: true });
+  }
+
   const jobId = req.nextUrl.searchParams.get("id") || "";
   const oid = toObjectId(jobId);
   if (!oid) {

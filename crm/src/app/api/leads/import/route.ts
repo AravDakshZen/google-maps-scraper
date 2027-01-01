@@ -1,4 +1,4 @@
-import fs from "fs";
+﻿import fs from "fs";
 import path from "path";
 import { NextRequest, NextResponse } from "next/server";
 import { importCsvFileToMongo } from "@/lib/csv-import";
@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Import local CSV file in gmaps-output
-    const fileName = (body.fileName || "ambattur-all-businesses.csv").replace(/[/\\]/g, "");
+    const fileName = (body.fileName || "India-all-businesses.csv").replace(/[/\\]/g, "");
     const targetPath = path.join(outputDir, fileName);
     const result = await importCsvFileToMongo(targetPath, { sourceJobId: fileName });
     return NextResponse.json({ file: fileName, ...result });
